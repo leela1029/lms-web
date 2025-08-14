@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #202020;
+            color: #fff;
+            padding: 20px 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.5em;
+            letter-spacing: 2px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            padding: 15px 30px;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .sidebar li.active,
+        .sidebar li:hover {
+            background: #383838;
+            border-left: 4px solid #ff0000;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: #fff;
+        }
+
+        .video-player {
+            background: #000;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>LMS</h2>
+            <ul id="nav-list">
+                <li class="active" data-content="dashboard">Dashboard</li>
+                <li data-content="courses">Courses</li>
+                <li data-content="assignments">Assignments</li>
+                <li data-content="profile">Profile</li>
+                <li data-content="login">Login</li>
+                <li data-content="signup">Sign Up</li>
+                <li data-content="users">Users</li>
+            </ul>
+        </nav>
+        <main class="main-content" id="main-content">
+            <h3>Dashboard</h3>
+            <div class="image-container">
+                <img src="https://b2662075.smushcdn.com/2662075/wp-content/uploads/Blog-LMS-Features-animation-v2.gif?lossy=0&strip=1&webp=1" width="50%" alt="Sample Image">
+            </div>
+            <div class="video-player">
+                <video width="100%" controls>
+                    <source src="c:\Users\hp\Downloads\6917189_Motion_Graphics_Motion_Graphic_3840x2160.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <p>Welcome to your LMS dashboard!</p>
+        </main>
+    </div>
+    <script>
+        // Simple navigation logic
+        const navList = document.getElementById('nav-list');
+        const mainContent = document.getElementById('main-content');
+
+        const contentMap = {
+            dashboard: `
+                <h3>Dashboard</h3>
+                <div class="video-player">
+                    <video width="100%" controls>
+                        <source src="sample-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <p>Welcome to your LMS dashboard!</p>
+            `,
+            courses: `
+                <h3>Courses</h3>
+                <ul>
+                    <li>Mathematics</li>
+                    <li>Science</li>
+                    <li>English</li>
+                    <li>History</li>
+                </ul>
+            `,
+            assignments: `
+                <h3>Assignments</h3>
+                <div>
+                    <button class="subject-btn" data-subject="mathematics">Mathematics</button>
+                    <button class="subject-btn" data-subject="science">Science</button>
+                    <button class="subject-btn" data-subject="english">English</button>
+                    <button class="subject-btn" data-subject="history">History</button>
+                </div>
+                <div id="subject-assignments" style="margin-top:20px;"></div>
+            `,
+            profile: `
+                <h3>Profile</h3>
+                <p>Name: Leelaprasad</p>
+                <p>Email: leelaprasad@example.com</p>
+                <p>Branch: ECE</p>
+            `,
+            login: `
+            <h3>Login</h3>
+            <form id="login-form">
+                <label>Email:<br><input type="email" id="login-email" required></label><br><br>
+                <label>Password:<br><input type="password" id="login-password" required></label><br><br>
+                <button type="submit">Login</button>
+            </form>
+            <div id="login-message"></div>
+        `,
+        signup: `
+            <h3>Create Account</h3>
+            <h3>Register User</h3>
+            <ul id="users-list"></ul>
+            <form id="signup-form">
+                <label>Name:<br><input type="text" id="signup-name" required></label><br><br>
+                <label>Email:<br><input type="email" id="signup-email" required></label><br><br>
+                <label>Password:<br><input type="password" id="signup-password" required></label><br><br>
+                <button type="submit">Sign Up</button>
+            </form>
+            <div id="signup-message"></div>
+        `,
+        };
+        // Function to handle subject button clicks
+        function handleSubjectButtonClick() {
+            const subjectAssignments = {
+                mathematics: `
+                    <ul>
+                        <li>Algebra Homework</li>
+                        <li>Geometry Worksheet</li>
+                    </ul>
+                `,
+                science: `
+                    <ul>
+                        <li>Physics Lab Report</li>
+                        <li>Chemistry Project</li>
+                    </ul>
+                `,
+                english: `
+                    <ul>
+                        <li>Essay on Shakespeare</li>
+                        <li>Grammar Exercise</li>
+                    </ul>
+                `,
+                history: `
+                    <ul>
+                        <li>World War II Presentation</li>
+                        <li>Ancient Civilizations Quiz</li>
+                    </ul>
+                `
+            };
+            document.querySelectorAll('.subject-btn').forEach(btn => {
+                btn.onclick = function() {
+                    const subject = btn.getAttribute('data-subject');
+                    document.getElementById('subject-assignments').innerHTML = subjectAssignments[subject] || '<p>No assignments found.</p>';
+                };
+            });
+        }
+        navList.addEventListener('click', function(e) {
+        if (e.target.tagName === 'LI') {
+            // Remove active class from all
+            Array.from(navList.children).forEach(li => li.classList.remove('active'));
+            // Add active class to clicked
+            e.target.classList.add('active');
+            // Update main content
+            const contentKey = e.target.getAttribute('data-content');
+            mainContent.innerHTML = contentMap[contentKey] || '<p>Content not found.</p>';
+            attachFormHandlers();
+            handleSubjectButtonClick();
+            if (contentKey === 'assignments') attachAssignmentButtons();
+            if (contentKey === 'users') {
+                const users = JSON.parse(localStorage.getItem('lmsUsers') || '[]');
+                const usersList = document.getElementById('users-list');
+                if (users.length === 0) {
+                    usersList.innerHTML = "<li>No users found.</li>";
+                } else {
+                    usersList.innerHTML = users.map(u => `<li>${u.name} (${u.email})</li>`).join('');
+                }
+                mainContent.innerHTML = `
+                <h3>Registered Users</h3>
+                <ul>
+                    ${users.length === 0 ? "<li>No users found.</li>" : users.map(u => `<li>${u.name} (${u.email})</li>`).join('')}
+                </ul>
+            `;
+            }
+        }
+    });
+    // Attach form handlers for login and signup
+    function attachFormHandlers() {
+        // ...inside attachFormHandlers()...
+// Signup
+const signupForm = document.getElementById('signup-form');
+if (signupForm) {
+    signupForm.onsubmit = function(e) {
+        e.preventDefault();
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+        // Get users array from localStorage or create new
+        let users = JSON.parse(localStorage.getItem('lmsUsers') || '[]');
+        // Check if email already exists
+        if (users.some(u => u.email === email)) {
+            document.getElementById('signup-message').innerText = "Email already registered!";
+            return;
+        }
+        users.push({ name, email, password });
+        localStorage.setItem('lmsUsers', JSON.stringify(users));
+        document.getElementById('signup-message').innerText = "Account created! You can now log in.";
+        signupForm.reset();
+    };
+}
+
+// Login
+const loginForm = document.getElementById('login-form');
+if (loginForm) {
+    loginForm.onsubmit = function(e) {
+        e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const user = JSON.parse(localStorage.getItem('lmsUser') || '{}');
+                if (user.email === email && user.password === password) {
+                    document.getElementById('login-message').innerText = "Login successful! Welcome, " + user.name;
+                } else {
+                    document.getElementById('login-message').innerText = "Invalid email or password.";
+                }
+                loginForm.reset();
+            };
+        }
+    }
+
+    // Attach handlers on initial load
+    attachFormHandlers();
+    
+    </script>
+    
+</body>
